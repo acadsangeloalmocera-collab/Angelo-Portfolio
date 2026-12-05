@@ -24,7 +24,7 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-h
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
-.sec{padding-block:clamp(72px,10vw,128px)}
+.sec{padding-block:clamp(72px,10vw,128px);overflow-x:clip}
 .eb{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 10px;display:flex;align-items:center;gap:10px}
 .eb::before{content:"";width:22px;height:2px;background:var(--acc)}
 h2.t{font-size:clamp(34px,5vw,56px);min-height:1.05em}
@@ -152,9 +152,13 @@ html.loading{overflow:hidden}
 
 <section class="sec" id="cando" style="background:var(--hero)">
   <style>
-  .cd{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:40px}
-  .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
-  .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+  .cd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:40px}
+  .tools{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,box-shadow .3s}
+  .tool:hover{transform:translateY(-4px);box-shadow:0 16px 34px #00000014}
+  .tool b{font:800 18px "Inter Tight",sans-serif}
+  .tool span{font-size:14px;color:var(--soft);line-height:1.45}
+  .tool svg{width:64px;height:64px;display:block}
   .tool i{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;color:#fff;font:800 15px "Inter Tight",sans-serif;font-style:normal}
   .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.4vw,28px)}
   .num{font:800 15px "Inter Tight",sans-serif;color:var(--soft)}
@@ -162,18 +166,13 @@ html.loading{overflow:hidden}
   .box p{color:var(--soft);margin:0 0 14px}
   .tags{display:flex;flex-wrap:wrap;gap:8px}
   .tag{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--bg)}
-  @media(max-width:900px){.cd{grid-template-columns:1fr 1fr}.tools{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}}
-  @media(max-width:600px){.cd{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:900px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.cd{grid-template-columns:1fr}.tool{padding:14px}.tool svg{width:52px;height:52px}}
   </style>
   <div class="wrap">
     <p class="eb">My toolkit</p><h2 class="t tw" data-tw>What I Can Do</h2><p class="lead">Research that holds up, and the words to explain it, in writing or out loud.</p>
     <div class="cd">
-      <div class="tools">
-        <div class="tool"><i style="background:#2b579a">W</i>Word</div>
-        <div class="tool"><i style="background:#c43e1c">P</i>PowerPoint</div>
-        <div class="tool"><i style="background:#1a73e8">G</i>Google Workspace</div>
-        <div class="tool"><i style="background:#00b5c4">C</i>Canva</div>
-      </div>
+      <div class="tools"><div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2b579a"/><rect x="15" y="10" width="34" height="44" rx="4" fill="#fff"/><path d="M39 10v10h10" fill="#cfe0f7"/><path d="M39 10l10 10H39z" fill="#9dbbe6"/><rect x="21" y="27" width="22" height="3" rx="1.5" fill="#2b579a"/><rect x="21" y="34" width="22" height="3" rx="1.5" fill="#2b579a" opacity=".7"/><rect x="21" y="41" width="15" height="3" rx="1.5" fill="#2b579a" opacity=".5"/></svg><div><b>Word</b><br><span>Research papers, theses and written reports</span></div></div><div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#c43e1c"/><rect x="9" y="13" width="46" height="31" rx="4" fill="#fff"/><rect x="30.5" y="44" width="3" height="8" fill="#fff"/><rect x="22" y="51" width="20" height="3" rx="1.5" fill="#fff"/><circle cx="25" cy="28.5" r="8" fill="#f3c6b8"/><path d="M25 20.5a8 8 0 0 1 8 8h-8z" fill="#c43e1c"/><rect x="37" y="23" width="12" height="3" rx="1.5" fill="#c43e1c"/><rect x="37" y="30" width="9" height="3" rx="1.5" fill="#c43e1c" opacity=".6"/></svg><div><b>PowerPoint</b><br><span>Presentations for classes, research and events</span></div></div><div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1a73e8"/><path d="M20 44h26a9 9 0 0 0 1-18 12 12 0 0 0-23-3 10 10 0 0 0-4 21z" fill="#fff"/><rect x="26" y="29" width="13" height="17" rx="2" fill="#1a73e8"/><rect x="29" y="33" width="7" height="2" rx="1" fill="#fff"/><rect x="29" y="37" width="7" height="2" rx="1" fill="#fff" opacity=".8"/><rect x="29" y="41" width="5" height="2" rx="1" fill="#fff" opacity=".6"/></svg><div><b>Google Workspace</b><br><span>Docs, Drive and shared files for group work</span></div></div><div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0aa5b5"/><path d="M14 40c0-14 10-25 22-25 9 0 15 5 15 12 0 5-4 7-8 7h-4c-3 0-4 3-2 5 2 3 0 7-5 7C21 46 14 45 14 40z" fill="#fff"/><circle cx="24" cy="30" r="3.2" fill="#ff5a1f"/><circle cx="31" cy="23" r="3.2" fill="#ffc83d"/><circle cx="40" cy="23" r="3.2" fill="#7c5cff"/><path d="M44 50l9-14" stroke="#ffe6a8" stroke-width="4" stroke-linecap="round"/><path d="M43 52l2-4" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><div><b>Canva</b><br><span>Posters and visual content for org events</span></div></div></div>
       <div class="box"><span class="num">01</span><h3>Research and analysis</h3><p>Finding sources, gathering data and turning it into clear findings people can use.</p>
         <div class="tags"><span class="tag">Online research</span><span class="tag">Data gathering</span><span class="tag">Content summarization</span><span class="tag">Survey studies</span><span class="tag">Literature reviews</span></div></div>
       <div class="box"><span class="num">02</span><h3>Communication and content</h3><p>Writing announcements, preparing event content and delivering news on air.</p>
@@ -184,6 +183,14 @@ html.loading{overflow:hidden}
 
 <section class="sec" id="about">
   <style>
+  .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+  .role{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .role .art{height:170px;background:#ececf0;display:grid;place-items:center}
+  .role .art svg{width:100%;height:100%;display:block}
+  .role div.tx{padding:18px 20px 20px}
+  .role b{font:800 22px "Inter Tight",sans-serif;display:block}
+  .role p{margin:6px 0 0;color:var(--soft);font-size:15px}
+  @media(max-width:760px){.trio{grid-template-columns:1fr}.role{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center}.role .art{height:100%;min-height:130px}}
   .ab2{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
   .who{display:flex;gap:18px;align-items:center;margin-bottom:22px}
   .av{width:84px;height:84px;border-radius:50%;background:var(--hero);overflow:hidden;flex:none;border:1px solid var(--line)}
@@ -203,11 +210,16 @@ html.loading{overflow:hidden}
   .tr small{font-size:13px;font-weight:600;color:var(--soft)}
   .tr b{font:800 26px "Inter Tight",sans-serif;line-height:1.1}
   .tr p{margin:0;font-size:14px;color:var(--soft)}
-  .dh{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
+  .dh{font-size:13px;color:var(--soft);text-align:center;margin-top:44px}
   @media(max-width:760px){.ab2{grid-template-columns:1fr}.deck{max-width:300px}}
   </style>
   <div class="wrap">
     <p class="eb">About me</p><h2 class="t tw" data-tw>Researcher. Communicator. Marketer.</h2>
+    <div class="trio">
+      <div class="role"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet"><g transform="translate(70 22)"><rect x="18" y="14" width="96" height="120" rx="8" fill="#fff" stroke="#d9d9de"/><rect x="8" y="6" width="96" height="120" rx="8" fill="#fff" stroke="#d9d9de"/><rect x="22" y="24" width="56" height="7" rx="3.5" fill="#111113"/><rect x="22" y="38" width="66" height="5" rx="2.5" fill="#c9c9cf"/><rect x="22" y="48" width="60" height="5" rx="2.5" fill="#c9c9cf"/><rect x="26" y="96" width="12" height="18" rx="2" fill="#c9c9cf"/><rect x="44" y="84" width="12" height="30" rx="2" fill="#c9c9cf"/><rect x="62" y="70" width="12" height="44" rx="2" fill="#ff5a1f"/><circle cx="118" cy="76" r="30" fill="#ffffffcc" stroke="#111113" stroke-width="8"/><path d="M139 98l22 22" stroke="#111113" stroke-width="11" stroke-linecap="round"/><path d="M104 66a16 16 0 0 1 14-8" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg></div><div class="tx"><b>Researcher</b><p>Three studies so far, and Best in Research at the International Marketing Congress 2025.</p></div></div>
+      <div class="role"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"><path d="M98 58a40 40 0 0 0 0 52" opacity=".45"/><path d="M84 46a58 58 0 0 0 0 76" opacity=".25"/><path d="M202 58a40 40 0 0 1 0 52" opacity=".45"/><path d="M216 46a58 58 0 0 1 0 76" opacity=".25"/></g><rect x="128" y="22" width="44" height="74" rx="22" fill="#111113"/><path d="M136 40h28M136 52h28M136 64h28" stroke="#3a3a40" stroke-width="3"/><rect x="128" y="22" width="12" height="74" rx="6" fill="#ffffff22"/><path d="M114 78a36 36 0 0 0 72 0" stroke="#111113" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="146" y="114" width="8" height="22" fill="#111113"/><rect x="122" y="134" width="56" height="9" rx="4.5" fill="#111113"/><circle cx="214" cy="30" r="7" fill="#ff5a1f"/><text x="226" y="35" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#111113">ON AIR</text></svg></div><div class="tx"><b>Communicator</b><p>Pioneer news anchor of Prestige Campus Radio and former communications director of JMA.</p></div></div>
+      <div class="role"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet"><path d="M60 138 L110 104 L148 118 L200 70 L242 46" stroke="#c9c9cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M228 40l18 2-6 17" stroke="#c9c9cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(78 44) rotate(-12)"><path d="M10 34h22l60-30v86L32 60H10z" fill="#ff5a1f"/><rect x="0" y="32" width="16" height="30" rx="5" fill="#111113"/><path d="M34 62l10 34h16L52 60" fill="#111113"/><path d="M92 4v86" stroke="#c43e1c" stroke-width="5"/><g stroke="#111113" stroke-width="5" stroke-linecap="round"><path d="M110 30l16-8"/><path d="M112 48h20"/><path d="M110 66l16 8"/></g></g></svg></div><div class="tx"><b>Marketer</b><p>BSBA Marketing at PRMSU, Dean's Lister, and a debater who placed second at CBPA.</p></div></div>
+    </div>
     <div class="ab2">
       <div class="bio">
         <div class="who"><div class="av"><img id="av" alt="Angelo"></div><div><b>Michael Angelo E. Almocera</b><div class="nums"><div><b>3</b>Research papers</div><div><b>2×</b>Dean's Lister</div><div><b>2027</b>Graduating</div></div></div></div>
@@ -499,7 +511,7 @@ cf.addEventListener('submit',async e=>{
 const tag=(sel,cls)=>document.querySelectorAll(sel).forEach(el=>{if(!el.closest('.hero'))el.classList.add('rv',...(cls?cls.split(' '):[]))});
 tag('.sec .eb,.sec h2.t,.sec .lead,.wh .arr','rv-b');
 tag('.flow','rv-s');tag('.wd,.pips');
-tag('.tool','rv-s');tag('.cd .box');
+tag('.tool','rv-s');tag('.role','rv-s');tag('.cd .box');
 tag('.who,.bio p,.now','');tag('.deck','rv-r');
 tag('.feat','rv-l');tag('.ai','rv-r');
 document.querySelectorAll('.er').forEach((el,i)=>el.classList.add('rv',i%2?'rv-r':'rv-l'));
