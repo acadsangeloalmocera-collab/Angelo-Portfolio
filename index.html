@@ -183,15 +183,7 @@ html.loading{overflow:hidden}
 
 <section class="sec" id="about">
   <style>
-  .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
-  .role{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-  .role .art{height:170px;background:#ececf0;display:grid;place-items:center}
-  .role .art svg{width:100%;height:100%;display:block}
-  .role div.tx{padding:18px 20px 20px}
-  .role b{font:800 22px "Inter Tight",sans-serif;display:block}
-  .role p{margin:6px 0 0;color:var(--soft);font-size:15px}
-  @media(max-width:760px){.trio{grid-template-columns:1fr}.role{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center}.role .art{height:100%;min-height:130px}}
-  .ab2{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+  .ab2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
   .who{display:flex;gap:18px;align-items:center;margin-bottom:22px}
   .av{width:84px;height:84px;border-radius:50%;background:var(--hero);overflow:hidden;flex:none;border:1px solid var(--line)}
   .av img{width:140%;margin:-6% 0 0 -20%;display:block}
@@ -205,21 +197,19 @@ html.loading{overflow:hidden}
   .now i{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:700}
   .now b{display:block}
   .now span{color:var(--soft)}
-  .deck{position:relative;height:240px;margin-top:8px}
-  .tr{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px #0000001c;cursor:grab;user-select:none;touch-action:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-  .tr small{font-size:13px;font-weight:600;color:var(--soft)}
-  .tr b{font:800 26px "Inter Tight",sans-serif;line-height:1.1}
+  .deck{position:relative;height:350px;margin-top:8px}
+  .tr{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px #0000001c;cursor:grab;user-select:none;touch-action:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .tr small{font-size:13px;font-weight:600;color:var(--soft);display:block;margin-bottom:4px}
+  .tart{height:170px;flex:none;background:#ececf0;border-bottom:1px solid var(--line)}
+  .tart svg{width:100%;height:100%;display:block;pointer-events:none}
+  .ttx{padding:16px 20px 20px}
+  .tr b{font:800 24px "Inter Tight",sans-serif;line-height:1.1;display:block}
   .tr p{margin:0;font-size:14px;color:var(--soft)}
   .dh{font-size:13px;color:var(--soft);text-align:center;margin-top:44px}
   @media(max-width:760px){.ab2{grid-template-columns:1fr}.deck{max-width:300px}}
   </style>
   <div class="wrap">
     <p class="eb">About me</p><h2 class="t tw" data-tw>Researcher. Communicator. Marketer.</h2>
-    <div class="trio">
-      <div class="role"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet"><g transform="translate(70 22)"><rect x="18" y="14" width="96" height="120" rx="8" fill="#fff" stroke="#d9d9de"/><rect x="8" y="6" width="96" height="120" rx="8" fill="#fff" stroke="#d9d9de"/><rect x="22" y="24" width="56" height="7" rx="3.5" fill="#111113"/><rect x="22" y="38" width="66" height="5" rx="2.5" fill="#c9c9cf"/><rect x="22" y="48" width="60" height="5" rx="2.5" fill="#c9c9cf"/><rect x="26" y="96" width="12" height="18" rx="2" fill="#c9c9cf"/><rect x="44" y="84" width="12" height="30" rx="2" fill="#c9c9cf"/><rect x="62" y="70" width="12" height="44" rx="2" fill="#ff5a1f"/><circle cx="118" cy="76" r="30" fill="#ffffffcc" stroke="#111113" stroke-width="8"/><path d="M139 98l22 22" stroke="#111113" stroke-width="11" stroke-linecap="round"/><path d="M104 66a16 16 0 0 1 14-8" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg></div><div class="tx"><b>Researcher</b><p>Three studies so far, and Best in Research at the International Marketing Congress 2025.</p></div></div>
-      <div class="role"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"><path d="M98 58a40 40 0 0 0 0 52" opacity=".45"/><path d="M84 46a58 58 0 0 0 0 76" opacity=".25"/><path d="M202 58a40 40 0 0 1 0 52" opacity=".45"/><path d="M216 46a58 58 0 0 1 0 76" opacity=".25"/></g><rect x="128" y="22" width="44" height="74" rx="22" fill="#111113"/><path d="M136 40h28M136 52h28M136 64h28" stroke="#3a3a40" stroke-width="3"/><rect x="128" y="22" width="12" height="74" rx="6" fill="#ffffff22"/><path d="M114 78a36 36 0 0 0 72 0" stroke="#111113" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="146" y="114" width="8" height="22" fill="#111113"/><rect x="122" y="134" width="56" height="9" rx="4.5" fill="#111113"/><circle cx="214" cy="30" r="7" fill="#ff5a1f"/><text x="226" y="35" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#111113">ON AIR</text></svg></div><div class="tx"><b>Communicator</b><p>Pioneer news anchor of Prestige Campus Radio and former communications director of JMA.</p></div></div>
-      <div class="role"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet"><path d="M60 138 L110 104 L148 118 L200 70 L242 46" stroke="#c9c9cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M228 40l18 2-6 17" stroke="#c9c9cf" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(78 44) rotate(-12)"><path d="M10 34h22l60-30v86L32 60H10z" fill="#ff5a1f"/><rect x="0" y="32" width="16" height="30" rx="5" fill="#111113"/><path d="M34 62l10 34h16L52 60" fill="#111113"/><path d="M92 4v86" stroke="#c43e1c" stroke-width="5"/><g stroke="#111113" stroke-width="5" stroke-linecap="round"><path d="M110 30l16-8"/><path d="M112 48h20"/><path d="M110 66l16 8"/></g></g></svg></div><div class="tx"><b>Marketer</b><p>BSBA Marketing at PRMSU, Dean's Lister, and a debater who placed second at CBPA.</p></div></div>
-    </div>
     <div class="ab2">
       <div class="bio">
         <div class="who"><div class="av"><img id="av" alt="Angelo"></div><div><b>Michael Angelo E. Almocera</b><div class="nums"><div><b>3</b>Research papers</div><div><b>2×</b>Dean's Lister</div><div><b>2027</b>Graduating</div></div></div></div>
@@ -436,9 +426,9 @@ let sx=null;flow.addEventListener('pointerdown',e=>sx=e.clientX);flow.addEventLi
 show(0);
 
 /* trait deck */
-const T=[['Trait','Researcher','Three studies and counting, from survey design to findings.'],['Trait','On-air voice','Pioneer news anchor of Prestige Campus Radio.'],['Trait','Deadline juggler','Handles several research clients and deadlines at once.'],['Trait','Debater','Second place in the CBPA debate competition.']];
+const T=[["Researcher", "Three studies so far, and Best in Research at the International Marketing Congress 2025.", "<svg viewBox=\"0 0 300 170\" preserveAspectRatio=\"xMidYMid meet\"><g transform=\"translate(70 22)\"><rect x=\"18\" y=\"14\" width=\"96\" height=\"120\" rx=\"8\" fill=\"#fff\" stroke=\"#d9d9de\"/><rect x=\"8\" y=\"6\" width=\"96\" height=\"120\" rx=\"8\" fill=\"#fff\" stroke=\"#d9d9de\"/><rect x=\"22\" y=\"24\" width=\"56\" height=\"7\" rx=\"3.5\" fill=\"#111113\"/><rect x=\"22\" y=\"38\" width=\"66\" height=\"5\" rx=\"2.5\" fill=\"#c9c9cf\"/><rect x=\"22\" y=\"48\" width=\"60\" height=\"5\" rx=\"2.5\" fill=\"#c9c9cf\"/><rect x=\"26\" y=\"96\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#c9c9cf\"/><rect x=\"44\" y=\"84\" width=\"12\" height=\"30\" rx=\"2\" fill=\"#c9c9cf\"/><rect x=\"62\" y=\"70\" width=\"12\" height=\"44\" rx=\"2\" fill=\"#ff5a1f\"/><circle cx=\"118\" cy=\"76\" r=\"30\" fill=\"#ffffffcc\" stroke=\"#111113\" stroke-width=\"8\"/><path d=\"M139 98l22 22\" stroke=\"#111113\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M104 66a16 16 0 0 1 14-8\" stroke=\"#ff5a1f\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/></g></svg>"], ["Communicator", "Pioneer news anchor of Prestige Campus Radio and former communications director of JMA.", "<svg viewBox=\"0 0 300 170\" preserveAspectRatio=\"xMidYMid meet\"><g fill=\"none\" stroke=\"#ff5a1f\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M98 58a40 40 0 0 0 0 52\" opacity=\".45\"/><path d=\"M84 46a58 58 0 0 0 0 76\" opacity=\".25\"/><path d=\"M202 58a40 40 0 0 1 0 52\" opacity=\".45\"/><path d=\"M216 46a58 58 0 0 1 0 76\" opacity=\".25\"/></g><rect x=\"128\" y=\"22\" width=\"44\" height=\"74\" rx=\"22\" fill=\"#111113\"/><path d=\"M136 40h28M136 52h28M136 64h28\" stroke=\"#3a3a40\" stroke-width=\"3\"/><rect x=\"128\" y=\"22\" width=\"12\" height=\"74\" rx=\"6\" fill=\"#ffffff22\"/><path d=\"M114 78a36 36 0 0 0 72 0\" stroke=\"#111113\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"146\" y=\"114\" width=\"8\" height=\"22\" fill=\"#111113\"/><rect x=\"122\" y=\"134\" width=\"56\" height=\"9\" rx=\"4.5\" fill=\"#111113\"/><circle cx=\"214\" cy=\"30\" r=\"7\" fill=\"#ff5a1f\"/><text x=\"226\" y=\"35\" font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#111113\">ON AIR</text></svg>"], ["Marketer", "BSBA Marketing at PRMSU, Dean's Lister, and second place in the CBPA debate.", "<svg viewBox=\"0 0 300 170\" preserveAspectRatio=\"xMidYMid meet\"><path d=\"M60 138 L110 104 L148 118 L200 70 L242 46\" stroke=\"#c9c9cf\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M228 40l18 2-6 17\" stroke=\"#c9c9cf\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(78 44) rotate(-12)\"><path d=\"M10 34h22l60-30v86L32 60H10z\" fill=\"#ff5a1f\"/><rect x=\"0\" y=\"32\" width=\"16\" height=\"30\" rx=\"5\" fill=\"#111113\"/><path d=\"M34 62l10 34h16L52 60\" fill=\"#111113\"/><path d=\"M92 4v86\" stroke=\"#c43e1c\" stroke-width=\"5\"/><g stroke=\"#111113\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M110 30l16-8\"/><path d=\"M112 48h20\"/><path d=\"M110 66l16 8\"/></g></g></svg>"], ["Deadline juggler", "Handles several research clients and deadlines at once.", "<svg viewBox=\"0 0 300 170\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"74\" y=\"34\" width=\"104\" height=\"104\" rx=\"12\" fill=\"#fff\" stroke=\"#d9d9de\"/><rect x=\"74\" y=\"34\" width=\"104\" height=\"26\" rx=\"12\" fill=\"#111113\"/><rect x=\"74\" y=\"50\" width=\"104\" height=\"10\" fill=\"#111113\"/><rect x=\"94\" y=\"26\" width=\"8\" height=\"18\" rx=\"4\" fill=\"#ff5a1f\"/><rect x=\"150\" y=\"26\" width=\"8\" height=\"18\" rx=\"4\" fill=\"#ff5a1f\"/><g fill=\"#c9c9cf\"><rect x=\"88\" y=\"72\" width=\"16\" height=\"12\" rx=\"3\"/><rect x=\"110\" y=\"72\" width=\"16\" height=\"12\" rx=\"3\"/><rect x=\"132\" y=\"72\" width=\"16\" height=\"12\" rx=\"3\"/><rect x=\"88\" y=\"92\" width=\"16\" height=\"12\" rx=\"3\"/><rect x=\"132\" y=\"92\" width=\"16\" height=\"12\" rx=\"3\"/><rect x=\"88\" y=\"112\" width=\"16\" height=\"12\" rx=\"3\"/><rect x=\"110\" y=\"112\" width=\"16\" height=\"12\" rx=\"3\"/></g><rect x=\"110\" y=\"92\" width=\"16\" height=\"12\" rx=\"3\" fill=\"#ff5a1f\"/><circle cx=\"196\" cy=\"104\" r=\"34\" fill=\"#fff\" stroke=\"#111113\" stroke-width=\"7\"/><path d=\"M196 84v20l13 9\" stroke=\"#111113\" stroke-width=\"6\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"196\" cy=\"104\" r=\"4\" fill=\"#ff5a1f\"/></svg>"]];
 const deck=$('deck');
-deck.innerHTML=T.map(([a,b,c])=>`<div class="tr"><small>${a}</small><div><b>${b}</b><p>${c}</p></div></div>`).join('');
+deck.innerHTML=T.map(([b,c,art])=>`<div class="tr"><div class="tart">${art}</div><div class="ttx"><small>Trait</small><b>${b}</b><p>${c}</p></div></div>`).join('');
 let order=[...deck.children];
 function lay(){order.forEach((c,i)=>{c.style.zIndex=10-i;c.style.transform=`translate(${i*10}px,${i*10}px) rotate(${i===0?-3:i*3}deg)`;c.style.opacity=i>2?0:1;c.tabIndex=i===0?0:-1;c.setAttribute('role','button')})}
 lay();
@@ -511,7 +501,7 @@ cf.addEventListener('submit',async e=>{
 const tag=(sel,cls)=>document.querySelectorAll(sel).forEach(el=>{if(!el.closest('.hero'))el.classList.add('rv',...(cls?cls.split(' '):[]))});
 tag('.sec .eb,.sec h2.t,.sec .lead,.wh .arr','rv-b');
 tag('.flow','rv-s');tag('.wd,.pips');
-tag('.tool','rv-s');tag('.role','rv-s');tag('.cd .box');
+tag('.tool','rv-s');tag('.cd .box');
 tag('.who,.bio p,.now','');tag('.deck','rv-r');
 tag('.feat','rv-l');tag('.ai','rv-r');
 document.querySelectorAll('.er').forEach((el,i)=>el.classList.add('rv',i%2?'rv-r':'rv-l'));
