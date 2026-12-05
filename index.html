@@ -141,7 +141,33 @@ html.loading{overflow:hidden}
   .pip::after{content:"";width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}
   .pip[aria-current=true]::after{width:28px;background:var(--ink)}
   @media(max-width:600px){.cv.cl{transform:translateX(-96%) scale(.74) rotateY(22deg)}.cv.cr{transform:translateX(-4%) scale(.74) rotateY(-22deg)}}
-  </style>
+    .ract{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin-top:22px}
+  .rbtn{min-height:50px;padding:0 22px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font-weight:700;display:inline-flex;align-items:center;gap:10px}
+  .rbtn:hover{transform:translateY(-2px)}
+  .rdlink{min-height:50px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+  .rpg{font-size:13px;color:var(--soft)}
+  .rd{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,#0b0b0d 88%,transparent);backdrop-filter:blur(6px);display:grid;grid-template-rows:auto minmax(0,1fr);opacity:0;transition:opacity .3s}
+  .rd.show{opacity:1}
+  .rd[hidden]{display:none}
+  .rdbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px max(3vw,12px);background:#141417;color:#f2f2f4;border-bottom:1px solid #2a2a30}
+  .rdbar button,.rdbar a{min-width:44px;min-height:44px;border-radius:12px;border:1px solid #33333a;background:#1d1d22;color:#f2f2f4;display:inline-grid;place-items:center;font-weight:700;text-decoration:none;padding:0 12px}
+  .rdbar button:hover,.rdbar a:hover{background:#2a2a31}
+  .rdti{flex:1;min-width:160px}
+  .rdti b{display:block;font:700 15px "Inter Tight",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rdti span{font-size:13px;color:#a8a8b3}
+  .rdc{display:flex;gap:6px;align-items:center}
+  .rdc em{font-style:normal;font-size:13px;color:#a8a8b3;min-width:44px;text-align:center}
+  .rdb{overflow:auto;padding:20px 12px 60px;-webkit-overflow-scrolling:touch}
+  .pg{margin:0 auto 16px;background:#fff;box-shadow:0 10px 30px #0006;border-radius:4px;position:relative;overflow:hidden}
+  .pg canvas{display:block;width:100%;height:100%}
+  .pg span{position:absolute;inset:0;display:grid;place-items:center;color:#999;font-size:13px}
+  .rmsg{max-width:440px;margin:12vh auto 0;text-align:center;color:#e6e6ea;padding:0 16px}
+  .rmsg b{display:block;font:800 22px "Inter Tight",sans-serif;margin-bottom:8px}
+  .rmsg a{color:#fff;font-weight:700}
+  .rbar2{height:3px;background:#2a2a30;border-radius:3px;margin:18px auto 0;max-width:260px;overflow:hidden}
+  .rbar2 i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+  @media(max-width:600px){.rdc em{display:none}.rdb{padding:12px 6px 60px}}
+</style>
   <div class="wrap">
     <div class="wh"><div><p class="eb">Selected research</p><h2 class="t tw" data-tw>Research Gallery</h2><p class="lead">Three studies I've written or co-written, from survey research in Iba to a market entry plan for Taiwan.</p></div>
       <div class="arr"><button class="ab" id="pv" aria-label="Previous paper">&larr;</button><button class="ab" id="nx" aria-label="Next paper">&rarr;</button></div></div>
@@ -353,6 +379,11 @@ html.loading{overflow:hidden}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 </style>
 <button class="up" id="up" aria-label="Back to top">&uarr;</button>
+<div class="rd" id="rd" hidden role="dialog" aria-modal="true" aria-labelledby="rdt">
+  <div class="rdbar"><button id="rdx" aria-label="Close reader">✕</button><div class="rdti"><b id="rdt">Paper</b><span id="rdp">Loading…</span></div>
+  <div class="rdc"><button id="rdzo" aria-label="Zoom out">−</button><em id="rdz">100%</em><button id="rdzi" aria-label="Zoom in">+</button><a id="rdl" href="#" download aria-label="Download PDF">↓</a></div></div>
+  <div class="rdb" id="rdb"></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -396,15 +427,15 @@ $('up').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 /* research gallery */
 const cover=(bg,ink,acc,art,type,title)=>`<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="400" fill="${bg}"/>${art}<rect x="24" y="24" width="${type.length*7.4+20}" height="26" rx="13" fill="${acc}"/><text x="34" y="42" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="${bg}">${type}</text>${title.map((l,i)=>`<text x="24" y="${300+i*30}" font-family="Inter Tight,sans-serif" font-size="27" font-weight="800" fill="${ink}" letter-spacing="-.5">${l}</text>`).join('')}<text x="24" y="378" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="${ink}" opacity=".7">M. A. E. Almocera · PRMSU</text></svg>`;
 const P=[
- {type:'Solo thesis',name:'More Than Meets the Eye',full:'Consumer Perception of Sensory Marketing (Sight, Sound, Scent, Touch and Taste) in Small Retail Shops',
+ {file:'sensory-marketing.pdf',pages:117,type:'Solo thesis',name:'More Than Meets the Eye',full:'Consumer Perception of Sensory Marketing (Sight, Sound, Scent, Touch and Taste) in Small Retail Shops',
   d:'A survey of 50 shoppers in Iba, Zambales on how what they see, hear, smell, touch and taste in small shops shapes what they buy. Every sense scored "Strongly Agree," and touch came out on top: people want to hold a product before they pay for it.',
   s:[['50','Respondents'],['3.50','Sensory grand mean'],['Touch','Top sense, 3.60']],
   c:cover('#ff5a1f','#ffffff','#111113',`<g fill="#ffffff">${[0,1,2,3,4].map(i=>`<circle cx="${70+i*40}" cy="${150+Math.sin(i*1.3)*30}" r="${16+i*3}" opacity="${.35+i*.13}"/>`).join('')}</g><path d="M40 210 C100 120 200 240 262 130" stroke="#111113" stroke-width="3" fill="none" stroke-dasharray="6 6"/>`,'SOLO THESIS',['More Than','Meets the Eye'])},
- {type:'Group thesis',name:'Digital Payment and Impulse Buying',full:'Digital Payment and Its Influence on Impulse Buying Behavior of E-Commerce Consumers in Iba, Zambales',
+ {file:'digital-payment.pdf',pages:215,type:'Group thesis',name:'Digital Payment and Impulse Buying',full:'Digital Payment and Its Influence on Impulse Buying Behavior of E-Commerce Consumers in Iba, Zambales',
   d:'A descriptive-correlational study of 200 online shoppers testing five sides of digital payments: ease of use, accessibility, promo incentives, security and speed. We found a moderate positive link between digital payments and impulse buying. Co-written with James Calungsud, Irishia Kylle Gabaon and Nhel Ariane Galindez.',
   s:[['200','Respondents'],['5','Payment factors'],['Moderate +','Link to impulse buying']],
   c:cover('#1f3bd6','#ffffff','#ffffff',`<rect x="96" y="82" width="108" height="176" rx="18" fill="#ffffff" opacity=".18"/><rect x="108" y="100" width="84" height="120" rx="8" fill="#ffffff" opacity=".9"/><rect x="120" y="118" width="60" height="10" rx="5" fill="#1f3bd6"/><rect x="120" y="138" width="40" height="8" rx="4" fill="#1f3bd6" opacity=".5"/><circle cx="150" cy="186" r="18" fill="#ff5a1f"/><path d="M142 186l6 6 10-12" stroke="#fff" stroke-width="3" fill="none"/>`,'GROUP THESIS',['Digital Payment','& Impulse Buying'])},
- {type:'Marketing plan',name:'Banana Fiber, Taiwan',full:'International Marketing final requirement: a plan to bring Philippine banana fiber textiles and décor to Taiwan',
+ {file:'banana-fiber-taiwan.pdf',pages:22,type:'Marketing plan',name:'Banana Fiber, Taiwan',full:'International Marketing final requirement: a plan to bring Philippine banana fiber textiles and décor to Taiwan',
   d:'A full international marketing plan for turning discarded banana stems into premium, non-toxic clothing, tote bags and décor for Taiwan. It covers a country profile, Hofstede\'s cultural dimensions, a PESTLE analysis, a strategic alliance entry and the full marketing mix. Group project with six classmates.',
   s:[['23.11M','Taiwan population'],['6','Hofstede dimensions'],['PESTLE','Country analysis']],
   c:cover('#14532d','#ffffff','#facc15',`<g transform="translate(150 170)"><path d="M0 70 C-10 20 -60 -10 -90 -60 C-40 -50 -5 -20 0 30 Z" fill="#4ade80"/><path d="M0 70 C10 10 60 -20 92 -70 C40 -55 5 -25 0 30 Z" fill="#22c55e"/><path d="M0 80 L0 -40" stroke="#facc15" stroke-width="4"/><path d="M0 -40 C-6 -70 6 -90 0 -110" stroke="#bbf7d0" stroke-width="3" fill="none"/></g>`,'MARKETING PLAN',['Banana Fiber,','Taiwan'])}
@@ -418,7 +449,7 @@ const pips=[...$('pips').children];
 function show(i){pi=(i+P.length)%P.length;
   cvs.forEach((c,j)=>{const d=(j-pi+P.length)%P.length;c.className='cv '+(d===0?'c0':d===1?'cr':'cl');c.tabIndex=d===0?0:-1});
   pips.forEach((b,j)=>b.setAttribute('aria-current',j===pi));
-  const p=P[pi];$('wd').innerHTML=`<div class="ty">${p.type}</div><h3>${p.full}</h3><p>${p.d}</p><div class="stats">${p.s.map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
+  const p=P[pi];$('wd').innerHTML=`<div class="ty">${p.type}</div><h3>${p.full}</h3><p>${p.d}</p><div class="stats">${p.s.map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="ract"><button class="rbtn" data-read="${pi}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Read the paper</button><a class="rdlink" href="papers/${p.file}" download>Download PDF</a><span class="rpg">${p.pages} pages</span></div>`;
 }
 flow.addEventListener('click',e=>{const c=e.target.closest('.cv');if(c)show(+c.dataset.i)});
 $('pips').addEventListener('click',e=>{const b=e.target.closest('.pip');if(b)show(+b.dataset.i)});
@@ -498,6 +529,55 @@ cf.addEventListener('submit',async e=>{
   }finally{bt.disabled=false;bt.classList.remove('busy');$('fst').textContent='Send message'}
 });
 
+/* paper reader (PDF.js, loaded on first use) */
+const LIVE='https://acadsangeloalmocera-collab.github.io/Michael-Angelo-CV/';
+const rd=$('rd'),rdb=$('rdb');let pdfDoc=null,zoom=1,pgObs=null,curObs=null,lastFocus=null,loadTok=0;
+let libP=null;
+function loadLib(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(libP)return libP;
+  libP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    sc.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res(window.pdfjsLib)}catch(e){rej(e)}};
+    sc.onerror=()=>{libP=null;rej(new Error('lib'))};document.head.appendChild(sc)});return libP}
+function rmsg(title,html){rdb.innerHTML=`<div class="rmsg"><b>${title}</b>${html}</div>`}
+async function openPaper(i){
+  const p=P[i],tok=++loadTok;lastFocus=document.activeElement;
+  $('rdt').textContent=p.full;$('rdp').textContent='Loading…';$('rdl').href='papers/'+p.file;zoom=1;$('rdz').textContent='100%';
+  rd.hidden=false;requestAnimationFrame(()=>rd.classList.add('show'));root.style.overflow='hidden';$('rdx').focus();
+  rdb.innerHTML='<div class="rmsg"><b>Opening paper…</b><span id="rdpc">Starting</span><div class="rbar2"><i id="rdpb"></i></div></div>';
+  try{
+    const lib=await loadLib();if(tok!==loadTok)return;
+    const task=lib.getDocument({url:'papers/'+p.file,rangeChunkSize:262144});
+    task.onProgress=d=>{if(d.total){const pc=Math.min(100,Math.round(d.loaded/d.total*100));const a=$('rdpc'),b=$('rdpb');if(a)a.textContent=pc+'% loaded';if(b)b.style.width=pc+'%'}};
+    pdfDoc=await task.promise;if(tok!==loadTok)return;
+    layout();
+  }catch(err){
+    if(tok!==loadTok)return;$('rdp').textContent='Not available here';
+    rmsg("Can't open the paper here",`<p>The papers open on the live website.</p><p><a href="${LIVE}#work" target="_blank" rel="noopener">Open the live site</a></p>`);
+  }
+}
+async function layout(){
+  if(!pdfDoc)return;const tok=loadTok;
+  if(pgObs)pgObs.disconnect();if(curObs)curObs.disconnect();
+  const first=await pdfDoc.getPage(1);const vp=first.getViewport({scale:1});
+  const maxW=Math.min(rdb.clientWidth-24,900)*zoom;const ratio=vp.height/vp.width;
+  rdb.innerHTML='';const frag=document.createDocumentFragment();
+  for(let n=1;n<=pdfDoc.numPages;n++){const d=document.createElement('div');d.className='pg';d.dataset.n=n;d.style.width=maxW+'px';d.style.height=(maxW*ratio)+'px';d.innerHTML=`<span>Page ${n}</span>`;frag.appendChild(d)}
+  rdb.appendChild(frag);$('rdp').textContent=`Page 1 of ${pdfDoc.numPages}`;
+  pgObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!en.target.dataset.done){en.target.dataset.done=1;draw(en.target,tok)}}),{root:rdb,rootMargin:'900px 0px'});
+  curObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$('rdp').textContent=`Page ${en.target.dataset.n} of ${pdfDoc.numPages}`}),{root:rdb,threshold:.5});
+  rdb.querySelectorAll('.pg').forEach(d=>{pgObs.observe(d);curObs.observe(d)});
+}
+async function draw(el,tok){
+  try{const page=await pdfDoc.getPage(+el.dataset.n);if(tok!==loadTok)return;
+    const w=el.clientWidth,v1=page.getViewport({scale:1}),dpr=Math.min(window.devicePixelRatio||1,2),vp=page.getViewport({scale:w/v1.width*dpr});
+    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;el.style.height=(vp.height/dpr)+'px';
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;if(tok!==loadTok)return;el.replaceChildren(c);
+  }catch(e){el.dataset.done=''}
+}
+function closePaper(){loadTok++;rd.classList.remove('show');setTimeout(()=>{rd.hidden=true;rdb.innerHTML=''},250);root.style.overflow='';if(pgObs)pgObs.disconnect();if(curObs)curObs.disconnect();pdfDoc=null;if(lastFocus)lastFocus.focus({preventScroll:true})}
+const setZoom=z=>{zoom=Math.max(.5,Math.min(2.5,z));$('rdz').textContent=Math.round(zoom*100)+'%';const n=(($('rdp').textContent.match(/Page (\d+)/)||[])[1])|0;loadTok++;layout().then(()=>{const t=rdb.querySelector(`.pg[data-n="${n||1}"]`);if(t)t.scrollIntoView({block:'start'})})};
+$('rdzi').onclick=()=>setZoom(zoom+.25);$('rdzo').onclick=()=>setZoom(zoom-.25);$('rdx').onclick=closePaper;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-read]');if(b)openPaper(+b.dataset.read)});
+addEventListener('keydown',e=>{if(rd.hidden)return;if(e.key==='Escape')closePaper();if(e.key==='+'||e.key==='=')setZoom(zoom+.25);if(e.key==='-')setZoom(zoom-.25)});
 /* scroll reveal */
 const tag=(sel,cls)=>document.querySelectorAll(sel).forEach(el=>{if(!el.closest('.hero'))el.classList.add('rv',...(cls?cls.split(' '):[]))});
 tag('.sec .eb,.sec h2.t,.sec .lead,.wh .arr','rv-b');
