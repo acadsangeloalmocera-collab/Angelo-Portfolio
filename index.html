@@ -398,6 +398,9 @@ const E=[
 ];
 $('ev').innerHTML=E.map(([d,t,x,k,y])=>`<div class="er"><div><div class="d">${d}</div><h3>${t}</h3><p>${x}</p></div><div class="tk" aria-hidden="true"><b>${k}</b><span>${y}<br>Admit one</span></div></div>`).join('');
 
+/* inside a framed preview, new-tab links are blocked: open them normally */
+let framed=false;try{framed=window.top!==window.self}catch(e){framed=true}
+if(framed)document.querySelectorAll('a[target=_blank]').forEach(l=>l.removeAttribute('target'));
 /* copy */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.dataset.copy,el=$('toast');try{await navigator.clipboard.writeText(t);el.textContent='Copied '+t}catch(err){el.textContent=t}el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2000)});
 }
