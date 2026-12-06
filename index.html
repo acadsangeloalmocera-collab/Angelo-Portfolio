@@ -525,9 +525,10 @@ cf.addEventListener('submit',async e=>{
       box.innerHTML=`<div class="ok">✓</div><h3>Message sent!</h3><p>Thanks, ${escH(name)}. I'll get back to you as soon as I can.</p><button type="button">Send another</button>`;
       box.querySelector('button').onclick=()=>{cf.reset();fbox.replaceChildren(cf);$('fn').focus()};
       fbox.replaceChildren(box);
-    }else throw new Error('not sent');
+    }else{const m=String(d.message||'');throw new Error(/activat/i.test(m)?'activate':'not sent')}
   }catch(err){
-    st.className='fs err';st.textContent="Couldn't send from here. ";
+    st.className='fs err';
+    st.textContent=err&&err.message==='activate'?'This form is waiting to be activated, so your message was not sent yet. ':(framed?'Sending is blocked in this preview. ':"Couldn't send right now. ");
     const l=document.createElement('a');l.href=gm;l.rel='noopener';if(!framed)l.target='_blank';l.textContent='Send it with Gmail instead';st.append(l);
   }finally{bt.disabled=false;bt.classList.remove('busy');$('fst').textContent='Send message'}
 });
